@@ -76,7 +76,7 @@ td.zh{min-width:240px}
 .slider{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:12.5px;color:var(--muted)}
 .slider input{flex:1;accent-color:var(--brand)}
 .slider b{color:var(--ink);min-width:22px;text-align:right}
-.prose{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);max-width:1000px}
+.prose{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);max-width:1000px;margin:0 auto}
 .prose h2{margin:0 0 12px;font-size:18px;color:#243247}
 .prose h3{margin:18px 0 6px;font-size:14.5px;color:#1f4e79}
 .prose p,.prose li{font-size:13.5px;color:#3d4757}
@@ -1126,7 +1126,7 @@ function renderHeatmap() {
   let max = 1;
   map.forEach(v => { if (v > max) max = v; });
   const W = c.getWidth() || 1000, H = c.getHeight() || 600;
-  const padL = Math.min(160, W * 0.18), padR = 28, padT = 26, padB = 64;
+  const padL = Math.min(260, Math.max(170, W * 0.20)), padR = 28, padT = 26, padB = 64;
   const cellW = (W - padL - padR) / xs.length;
   const cellH = (H - padT - padB) / ys.length;
   const tops = ['#1c5a5e','#2c8a7e','#4fc3a1','#a8e6b8','#ffd166','#ff9f43'];
@@ -1136,8 +1136,8 @@ function renderHeatmap() {
   const data = [];
   map.forEach((v, k) => { const [x,y] = k.split('|').map(Number); data.push([x,y,v]); });
   const labelG = [];
-  xs.forEach((d, i) => labelG.push({ type:'text', left: padL + (i + .5) * cellW, top: H - 38, style:{ text:dLabel(d), fill:'#d8f3ff', font:'12px "Microsoft JhengHei", sans-serif', textAlign:'center' }, silent:true }));
-  ys.forEach((st, j) => labelG.push({ type:'text', left: padL - 14, top: padT + (j + .5) * cellH - 7, style:{ text:sLabel(st), fill:'#b9d7ea', font:'11px "Microsoft JhengHei", sans-serif', textAlign:'right' }, silent:true }));
+  xs.forEach((d, i) => labelG.push({ type:'text', style:{ text:dLabel(d), x: padL + (i + .5) * cellW, y: H - 38, fill:'#d8f3ff', font:'12px "Microsoft JhengHei", sans-serif', textAlign:'center', textVerticalAlign:'middle' }, silent:true }));
+  ys.forEach((st, j) => labelG.push({ type:'text', style:{ text:sLabel(st), x: padL - 18, y: padT + (j + .5) * cellH, fill:'#b9d7ea', font:'11px "Microsoft JhengHei", sans-serif', textAlign:'right', textVerticalAlign:'middle' }, silent:true }));
   labelG.push({ type:'polygon', shape:{ points:[[padL,padT],[W-padR,padT],[W-padR,H-padB],[padL,H-padB]] }, style:{ fill:'rgba(47,163,154,.05)', stroke:'rgba(120,255,210,.18)', lineWidth:1 }, silent:true });
   c.setOption({
     backgroundColor:'transparent',
