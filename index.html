@@ -436,7 +436,7 @@ en: {
   reportHtml:`<h2>Learning report</h2>
 
 <h3>1. Origin</h3>
-<p>I study electrical engineering and translation. While reading technical texts, I kept noticing the same English word doing different work in different fields. In a term bank, <i>terminal</i> is usually listed as 终端; in a power engineering sentence it may be 接线端子. <i>Power</i> can be 电力, 电源 or 功耗. The word stays the same, but the concept does not. I wanted a resource that keeps the sentence, the domain and the Chinese rendering together, so a reader can see not only what a term is translated as, but why that rendering belongs to that sentence.</p>
+<p>While reading technical texts, I kept noticing the same English word doing different work in different fields. In a term bank, <i>terminal</i> is usually listed as 终端; in a power engineering sentence it may be 接线端子. <i>Power</i> can be 电力, 电源 or 功耗. The word stays the same, but the concept does not. I wanted a resource that keeps the sentence, the domain and the Chinese rendering together, so a reader can see not only what a term is translated as, but why that rendering belongs to that sentence.</p>
 <p>The project began as a small question: when an English technical word travels from power systems to electronics to computing, does its Chinese translation change gradually or jump? The corpus and the website are an attempt to answer that question with evidence rather than with examples chosen from memory.</p>
 
 <h3>2. Background</h3>
@@ -473,6 +473,16 @@ en: {
 <p><b>Reading the visualisations.</b> The website is part of the argument, not decoration. The Sankey diagram shows how domains flow through strong and weak current into keywords; hovering a node lights the exact path, and clicking it opens the matching rows. The network view treats each English keyword as a nucleus and its Chinese renderings as electrons; the faint links and orbital motion make the one-to-many relation visible. The 3D heatmap encodes both height and colour, so the concentration of strategies is readable at a glance. The word map and the table provide the drill-down: every visual element can be traced back to a sentence.</p>
 <p>The visual metaphors — circuit, orbit and 3D — do not add data. They make three relations perceptible: flow, association and concentration. A reader can start from a pattern and end at the exact pair that produced it.</p>
 
+<h3>6.1 Beyond the word: sentence-level observations</h3>
+<p>The codebook and the strategy labels operate at the level of the word. The sentence pairs also show patterns that cannot be reduced to a single term. I checked these as exploratory observations, not as coded categories. Two are worth recording because they occur more often here than in a broad OPUS baseline.</p>
+<p><b>Definitional explicitation.</b> English technical definitions often use <i>X is a/an Y</i>; Chinese frequently renders this as <i>X 是一种 Y</i> and adds the function with <i>适用于</i> or <i>用于</i>. Example #3: “UCIe is an open specification for a die-to-die interconnect” → “UCIe 是一种开放规范，适用于小晶片之间的裸晶互连”. Example #101: “A space heater is a device used to heat a single, small area” → “空间加热器是一种用于加热小型区域的设备”. The pattern occurs in 70 of 950 pairs (7.4%), compared with 369 of 18,909 random OPUS pairs (2.0%), about 3.8 times the baseline rate.</p>
+<p><b>Sentence splitting at semicolons.</b> English technical prose often packs two claims into one sentence with a semicolon; Chinese often turns the second claim into a new sentence. Example #57: “A number of different schemes are used for this; for example SCSI has a fixed priority…” → “为此使用了许多不同的方案。例如，SCSI 对每个 SCSI ID 都设有一个固定的优先级。” This occurs in 44 of 950 pairs (4.6%), compared with 2.7% in the baseline, about 1.7 times.</p>
+<table>
+<tr><th>Sentence-level pattern</th><th>This corpus (950)</th><th>OPUS baseline (18,909)</th><th>Ratio</th></tr>
+<tr><td>Definitional explicitation: EN <i>is a/an</i> → ZH <i>是一种/是指</i></td><td>70 (7.4%)</td><td>369 (2.0%)</td><td>≈3.8×</td></tr>
+<tr><td>Semicolon split: EN has “;”, ZH has ≥2 sentence periods</td><td>44 (4.6%)</td><td>2.7%</td><td>≈1.7×</td></tr>
+</table>
+<p>These figures are descriptive. The baseline is a random sample from the same OPUS wikimedia corpus, with the same length filter, not a balanced general corpus. The corpus is also selected for technical keywords and domains, so the difference may reflect the technical genre rather than a translation-specific habit. The counts come from regular-expression heuristics and have not been manually annotated; they are therefore an exploratory observation, not a fifth strategy. What they suggest is narrower but still useful: technical Chinese often makes the definitional relation explicit and redistributes long English clauses into shorter sentences, which supports the larger claim that translation reconstructs information structure, not only terminology.</p>
 <h3>7. Discussion: five interpretive questions</h3>
 <p class="note">These are interpretations, not results the corpus can prove; the counts show the pattern, not its cause.</p>
 <p>These questions began as my own hypotheses. I put them to AI for critique, and the exchange changed how I framed them: I came to realize that my first instinct — that Chinese simply cannot carry technical metaphors — was too strong. The corpus points to historical vocabulary and term-formation preferences, not a difference in cognitive depth. The answers below keep that correction.</p>
@@ -591,7 +601,7 @@ zh: {
   reportHtml:`<h2>學習報告</h2>
 
 <h3>1. 緣起</h3>
-<p>我學電機工程，也學翻譯。讀技術文本時，我總看到同一個英文詞在不同領域做不同的事。在術語庫裡，<i>terminal</i> 常被列為「終端」；但在電力工程的句子裡，它可能是「接線端子」。<i>power</i> 可以是「電力」「電源」或「功耗」。詞沒變，概念變了。我想做一個資源，把句子、專業方向和中文譯名放在一起，讓讀者不只看到某個術語譯成什麼，也看到它為什麼這樣譯。</p>
+<p>讀技術文本時，我總看到同一個英文詞在不同領域做不同的事。在術語庫裡，<i>terminal</i> 常被列為「終端」；但在電力工程的句子裡，它可能是「接線端子」。<i>power</i> 可以是「電力」「電源」或「功耗」。詞沒變，概念變了。我想做一個資源，把句子、專業方向和中文譯名放在一起，讓讀者不只看到某個術語譯成什麼，也看到它為什麼這樣譯。</p>
 <p>專案最初只是一個小問題：當一個英文技術詞從電力系統走到電子、再走到電腦，它的中文譯法是慢慢變化，還是突然跳過去？這個語料庫和網站，是想用證據回答這個問題，而不是憑記憶挑例子。</p>
 
 <h3>2. 背景</h3>
@@ -628,6 +638,16 @@ zh: {
 <p><b>怎麼讀圖。</b>網站是論證的一部分，不是裝飾。桑基圖顯示專業如何經過強弱電流向關鍵詞；把游標放到節點上會亮起對應路徑，點擊則打開對應語料。關聯圖把每個英文關鍵詞當作原子核，把中文譯名當作電子；淡淡的連線和軌道運動讓「一對多」關係可見。3D 熱力圖用高度和顏色同時表示數量，讓策略集中度一眼可見。詞彙地圖和表格提供下鑽：每個視覺元素都能回到原句。</p>
 <p>電路、軌道、3D 這些視覺隱喻不增加資料。它們讓三種關係變得可感知：流動、關聯、集中。讀者可以從一個模式出發，最後落到產生它的那個句對。</p>
 
+<h3>6.1 超出詞層面：句子層面的觀察</h3>
+<p>Codebook 與策略標籤都停在詞的層面；句子對還顯示一些不能化約為單一術語的現象。我把它們當作探索性觀察，而不是已編碼的類別。有兩個現象值得記錄，因為它們在本語料庫中比寬泛的 OPUS 基線更常出現。</p>
+<p><b>定義句顯化。</b>英文技術定義常用 <i>X is a/an Y</i>；中文常譯成 <i>X 是一種 Y</i>，並用「適用於」或「用於」補出功能。例 #3：「UCIe is an open specification for a die-to-die interconnect」→「UCIe 是一種開放規範，適用於小晶片之間的裸晶互連」。例 #101：「A space heater is a device used to heat a single, small area」→「空間加熱器是一種用於加熱小型區域的設備」。這個模式出現在 950 條中的 70 條（7.4%），而 18,909 條隨機 OPUS 句對中是 369 條（2.0%），約為基線的 3.8 倍。</p>
+<p><b>分號處斷句。</b>英文技術文本常用分號把兩個主張壓在一句；中文常把第二個主張改成新句。例 #57：「A number of different schemes are used for this; for example SCSI has a fixed priority…」→「為此使用了許多不同的方案。例如，SCSI 對每個 SCSI ID 都設有一個固定的優先級。」這個模式出現在 950 條中的 44 條（4.6%），基線是 2.7%，約 1.7 倍。</p>
+<table>
+<tr><th>句子層面現象</th><th>本語料庫（950）</th><th>OPUS 基線（18,909）</th><th>倍數</th></tr>
+<tr><td>定義句顯化：EN <i>is a/an</i> → ZH <i>是一種/是指</i></td><td>70（7.4%）</td><td>369（2.0%）</td><td>≈3.8×</td></tr>
+<tr><td>分號斷句：EN 有「；」，ZH 有兩個以上句號</td><td>44（4.6%）</td><td>2.7%</td><td>≈1.7×</td></tr>
+</table>
+<p>這些數字是描述性的。基線是同一 OPUS wikimedia 語料庫的隨機樣本，套用相同長度過濾，不是平衡的一般語料庫。語料庫又按技術關鍵詞與領域選過，所以差異可能反映技術文類，而不是翻譯特有的習慣。計數來自正則啟發式，尚未逐條人工標註；因此這是探索性觀察，不是第五種策略。它提示的事比較窄，但仍然有用：技術中文常把定義關係說清楚，並把長的英文子句重新分配成較短的句子；這支持一個更大的說法——翻譯重建的是資訊結構，不只是術語。</p>
 <h3>7. 討論：五個解釋性問題</h3>
 <p class="note">這些是解釋，不是語料能證明的結果；計數顯示模式，不顯示原因。</p>
 <p>這五個問題最初是我的猜想。我把它們拿去請 AI 批評，交流改變了我提問的方式：我認識到，我最初「中文接不住技術隱喻」的直覺太強了。語料指向的是歷史詞彙與構詞偏好，而不是認知深度的差異。下面的回答保留了這個修正。</p>
@@ -747,7 +767,7 @@ zh: {
   reportHtml:`<h2>学习报告</h2>
 
 <h3>1. 起源</h3>
-<p>我学电气工程，也学翻译。读技术文本时，我总看到同一个英文词在不同领域做不同的事。在术语库里，<i>terminal</i> 常被列为“终端”；但在电力工程的句子里，它可能是“接线端子”。<i>power</i> 可以是“电力”“电源”或“功耗”。词没变，概念变了。我想做一个资源，把句子、专业方向和中文译名放在一起，让读者不只看到某个术语译成什么，也看到它为什么这样译。</p>
+<p>读技术文本时，我总看到同一个英文词在不同领域做不同的事。在术语库里，<i>terminal</i> 常被列为“终端”；但在电力工程的句子里，它可能是“接线端子”。<i>power</i> 可以是“电力”“电源”或“功耗”。词没变，概念变了。我想做一个资源，把句子、专业方向和中文译名放在一起，让读者不只看到某个术语译成什么，也看到它为什么这样译。</p>
 <p>项目最初只是一个小问题：当一个英文技术词从电力系统走到电子、再走到计算机，它的中文译法是慢慢变化，还是突然跳过去？这个语料库和网站，是想用证据回答这个问题，而不是凭记忆挑例子。</p>
 
 <h3>2. 背景</h3>
@@ -784,6 +804,16 @@ zh: {
 <p><b>怎么读图。</b>网站是论证的一部分，不是装饰。桑基图显示专业如何经过强弱电流向关键词；把光标放到节点上会亮起对应路径，点击则打开对应语料。关联图把每个英文关键词当作原子核，把中文译名当作电子；淡淡的连线和轨道运动让“一对多”关系可见。3D 热力图用高度和颜色同时表示数量，让策略集中度一眼可见。词汇地图和表格提供下钻：每个视觉元素都能回到原句。</p>
 <p>电路、轨道、3D 这些视觉隐喻不增加数据。它们让三种关系变得可感知：流动、关联、集中。读者可以从一个模式出发，最后落到产生它的那个句对。</p>
 
+<h3>6.1 超出词层面：句子层面的观察</h3>
+<p>Codebook 和策略标签都停在词的层面；句子对还显示一些不能化约为单一术语的现象。我把它们当作探索性观察，而不是已编码的类别。有两个现象值得记录，因为它们在本语料库中比宽泛的 OPUS 基线更常出现。</p>
+<p><b>定义句显化。</b>英文技术定义常用 <i>X is a/an Y</i>；中文常译成 <i>X 是一种 Y</i>，并用“适用于”或“用于”补出功能。例 #3：“UCIe is an open specification for a die-to-die interconnect”→ “UCIe 是一种开放规范，适用于小晶片之间的裸晶互连”。例 #101：“A space heater is a device used to heat a single, small area”→ “空间加热器是一种用于加热小型区域的设备”。这个模式出现在 950 条中的 70 条（7.4%），而 18,909 条随机 OPUS 句对中是 369 条（2.0%），约为基线的 3.8 倍。</p>
+<p><b>分号处断句。</b>英文技术文本常用分号把两个主张压在一句；中文常把第二个主张改成新句。例 #57：“A number of different schemes are used for this; for example SCSI has a fixed priority…”→ “为此使用了许多不同的方案。例如，SCSI 对每个 SCSI ID 都设有一个固定的优先级。”这个模式出现在 950 条中的 44 条（4.6%），基线是 2.7%，约 1.7 倍。</p>
+<table>
+<tr><th>句子层面现象</th><th>本语料库（950）</th><th>OPUS 基线（18,909）</th><th>倍数</th></tr>
+<tr><td>定义句显化：EN <i>is a/an</i> → ZH <i>是一种/是指</i></td><td>70（7.4%）</td><td>369（2.0%）</td><td>≈3.8×</td></tr>
+<tr><td>分号断句：EN 有“；”，ZH 有两个以上句号</td><td>44（4.6%）</td><td>2.7%</td><td>≈1.7×</td></tr>
+</table>
+<p>这些数字是描述性的。基线是同一 OPUS wikimedia 语料库的随机样本，套用相同长度过滤，不是平衡的一般语料库。语料库又按技术关键词和领域选过，所以差异可能反映技术文类，而不是翻译特有的习惯。计数来自正则启发式，尚未逐条人工标注；因此这是探索性观察，不是第五种策略。它提示的事比较窄，但仍然有用：技术中文常把定义关系说清楚，并把长的英文子句重新分配成较短的句子；这支持一个更大的说法——翻译重建的是信息结构，不只是术语。</p>
 <h3>7. 讨论：五个解释性问题</h3>
 <p class="note">这些是解释，不是语料能证明的结果；计数显示模式，不显示原因。</p>
 <p>这五个问题最初是我的猜想。我把它们拿去请 AI 批评，交流改变了我提问的方式：我认识到，我最初“中文接不住技术隐喻”的直觉太强了。语料指向的是历史词汇与构词偏好，而不是认知深度的差异。下面的回答保留了这个修正。</p>
@@ -1858,6 +1888,7 @@ document.addEventListener('DOMContentLoaded', boot);
 </script>
 </body>
 </html>
+
 
 
 
